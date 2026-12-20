@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Dashboard | Beyond the Pages</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+    /* GENERAL DASHBOARD */
+
+    body.admin-dashboard-page {
+        background: #f3f1f4;
+        color: #211d25;
+        min-height: 100vh;
+    }
+
+    .dashboard {
+        max-width: 1150px;
+        margin: auto;
+        padding: 35px 25px 60px;
+    }
+
+    /* HEADER */
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        background: #302239;
+        color: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    .dashboard-header .eyebrow {
+        color: #b4c5ad;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 12px;
+    }
+
+    .dashboard-header h1 {
+        color: #ffffff;
+        margin: 8px 0;
+    }
+
+    .dashboard-header p {
+        color: #e3dfe6;
+    }
+
+    /* BUTTONS */
+
+    .dashboard button {
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .dashboard .button-dark {
+        background: #493653;
+        color: #ffffff;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 20px;
+        font-weight: 600;
+    }
+
+    .dashboard .button-dark:hover {
+        background: #302239;
+        transform: translateY(-2px);
+    }
+
+    #logoutButton {
+        background: #9caf96;
+        color: #211d25;
+    }
+
+    #logoutButton:hover {
+        background: #b4c5ad;
+    }
+
+    /* DASHBOARD CARDS */
+
+    .dashboard-card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+        border: 1px solid #e8e3e9;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    }
+
+    .dashboard-card h2 {
+        color: #493653;
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-card h3 {
+        color: #302239;
+        margin-top: 22px;
+    }
+
+    .dashboard-card > p {
+        color: #706b73;
+        line-height: 1.7;
+    }
+
+    /* FORMS */
+
+    .dashboard-card input[type="text"],
+    .dashboard-card textarea {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin: 12px 0;
+        border: 1px solid #ddd6e0;
+        border-radius: 9px;
+        background: #faf9fb;
+        color: #211d25;
+        font-family: inherit;
+        font-size: 15px;
+        box-sizing: border-box;
+        outline: none;
+    }
+
+    .dashboard-card input:focus,
+    .dashboard-card textarea:focus {
+        border-color: #756084;
+        box-shadow: 0 0 0 3px rgba(117,96,132,0.1);
+    }
+
+    .dashboard-card textarea {
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .dashboard-card label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 15px 0;
+        color: #514b55;
+    }
+
+    .dashboard-card input[type="checkbox"] {
+        accent-color: #493653;
+        width: 17px;
+        height: 17px;
+    }
+
+    [id$="Form"] {
+        margin-top: 22px;
+        padding: 20px;
+        background: #f5f2f6;
+        border-radius: 12px;
+        border-left: 4px solid #9caf96;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+
+    /* CONTENT ITEMS */
+
+    #contentList,
+    #letterList,
+    #activityList {
+        margin-top: 22px;
+    }
+
+    .content-item {
+        padding: 20px;
+        margin-bottom: 15px;
+        background: #f6f4f7;
+        border: 1px solid #e7e0e9;
+        border-radius: 12px;
+    }
+
+    .content-item h3 {
+        color: #493653;
+        margin-top: 0;
+    }
+
+    .content-item p {
+        color: #625c65;
+        line-height: 1.7;
+        white-space: pre-wrap;
+    }
+
+  /* EDIT AND DELETE BUTTONS - ALL SECTIONS */
+
+#contentList button,
+#letterList button,
+#activityList button {
+    padding: 10px 20px;
+    margin: 10px 10px 0 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* EDIT BUTTON - PURPLE */
+
+#contentList button:first-of-type,
+#letterList button:first-of-type,
+#activityList button:first-of-type {
+    background: #493653;
+    color: white;
+}
+
+#contentList button:first-of-type:hover,
+#letterList button:first-of-type:hover,
+#activityList button:first-of-type:hover {
+    background: #302239;
+    transform: translateY(-2px);
+}
+
+/* DELETE BUTTON - SAGE GREEN */
+
+#contentList button:last-of-type,
+#letterList button:last-of-type,
+#activityList button:last-of-type {
+    background: #9caf96;
+    color: #211d25;
+}
+
+#contentList button:last-of-type:hover,
+#letterList button:last-of-type:hover,
+#activityList button:last-of-type:hover {
+    background: #82947e;
+    transform: translateY(-2px);
+}
+
+    /* STATUS MESSAGES */
+
+    #dashboardMessage,
+    #letterMessage,
+    #activityMessage {
+        color: #52694d;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media (max-width: 600px) {
+        .dashboard {
+            padding: 20px 14px 40px;
+        }
+
+        .dashboard-header {
+            padding: 24px 20px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 25px;
+        }
+
+        .dashboard-card {
+            padding: 22px 18px;
+        }
+
+        .dashboard .button-dark {
+            width: 100%;
+        }
+
+        #logoutButton {
+            width: auto;
+        }
+    }
+    /* DASHBOARD NAVIGATION */
+
+.dashboard-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e8e3e9;
+}
+
+.dashboard-nav a {
+    text-decoration: none;
+    color: #493653;
+    background: #f0edf2;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.dashboard-nav a:hover {
+    background: #493653;
+    color: #ffffff;
+}
+
+.dashboard-nav a:last-child {
+    background: #9caf96;
+    color: #211d25;
+}
+
+.dashboard-nav a:last-child:hover {
+    background: #82947e;
+}
+
+@media (max-width: 600px) {
+    .dashboard-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-nav a {
+        text-align: center;
+    }
+}
+/* SMOOTH DASHBOARD NAVIGATION */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.dashboard-card {
+    scroll-margin-top: 25px;
+}
+
+/* NAVIGATION LINK FEEDBACK */
+
+.dashboard-nav a:focus {
+    outline: 2px solid #9caf96;
+    outline-offset: 3px;
+}
+/* BOOK MANAGEMENT */
+
+#bookForm select,
+#bookForm input[type="number"],
+#bookForm input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #ddd6e0;
+    border-radius: 9px;
+    background: #faf9fb;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+#bookList {
+    margin-top: 22px;
+}
+
+.book-admin-item {
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #f6f4f7;
+    border: 1px solid #e7e0e9;
+    border-radius: 12px;
+}
+
+.book-admin-item img {
+    width: 110px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.book-admin-item button {
+    padding: 10px 18px;
+    margin: 8px 8px 0 0;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+#bookMessage {
+    color: #52694d;
+    font-weight: 600;
+}
+</style>
+
+</head><body class="admin-dashboard-page"><main class="dashboard">
+
+    <!-- DASHBOARD HEADER -->
+
+    <header class="dashboard-header">
+        <div>
+            <p class="eyebrow">Beyond the Pages</p>
+            <h1>Admin Dashboard</h1>
+            <p>Manage your website content.</p>
+        </div>
+
+        <button id="logoutButton" class="button button-dark">
+            Logout
+        </button>
+    </header>
+    <!-- DASHBOARD NAVIGATION -->
+
+<nav class="dashboard-nav">
+
+    <a href="#overview">Overview</a>
+
+    <a href="#prompts">Writing Prompts</a>
+
+    <a href="#letters">Letters</a>
+
+  <a href="#activities">Activities</a>
+
+<a href="#books">Manage Books</a>
+
+<a href="index.html" target="_blank">View Website ↗</a>
+
+</nav>
+
+    <!-- WELCOME CARD -->
+
+    <section class="dashboard-card" id="overview">
+        <h2>Welcome, Administrator!</h2>
+        <p>From here, you can manage the content visitors see on Beyond the Pages.</p>
+    </section>
+
+    <!-- WRITING PROMPTS -->
+
+   <section class="dashboard-card" id="prompts">
+
+        <h2>Writing Prompts</h2>
+        <p>Add, edit, publish and delete writing prompts.</p>
+
+        <button class="button button-dark" id="showPromptForm">
+            Add New Prompt +
+        </button>
+
+        <div id="promptForm" hidden>
+
+            <h3>New Writing Prompt</h3>
+
+            <input
+                type="text"
+                id="promptTitle"
+                placeholder="Prompt title"
+            >
+
+            <textarea
+                id="promptBody"
+                placeholder="Write your prompt here..."
+                rows="4"
+            ></textarea>
+
+            <label>
+                <input type="checkbox" id="promptPublished">
+                Publish immediately
+            </label>
+
+            <button class="button button-dark" id="savePrompt">
+                Save Prompt
+            </button>
+
+        </div>
+
+        <div id="contentList"></div>
+
+        <p id="dashboardMessage" aria-live="polite"></p>
+
+    </section>
+
+    <!-- LETTERS MANAGEMENT -->
+
+    <section class="dashboard-card" id="letters">
+
+        <h2>Letters & Encouragement</h2>
+
+        <p>Create and manage encouraging letters for website visitors.</p>
+
+        <button class="button button-dark" id="showLetterForm">
+            Add New Letter +
+        </button>
+
+        <div id="letterForm" hidden>
+
+            <h3>New Encouragement Letter</h3>
+
+            <input
+                type="text"
+                id="letterTitle"
+                placeholder="Enter letter title"
+            >
+
+            <textarea
+                id="letterBody"
+                placeholder="Write your encouraging letter here..."
+                rows="6"
+            ></textarea>
+
+            <label>
+                <input type="checkbox" id="letterPublished">
+                Publish immediately
+            </label>
+
+            <button class="button button-dark" id="saveLetter">
+                Save Letter
+            </button>
+
+        </div>
+
+        <div id="letterList"></div>
+
+        <p id="letterMessage" aria-live="polite"></p>
+
+    </section>
+
+    <!-- ACTIVITIES MANAGEMENT -->
+
+    <section class="dashboard-card" id="activities">
+
+        <h2>Activities & Growth Challenges</h2>
+
+        <p>Create gentle activities for website visitors.</p>
+
+        <button class="button button-dark" id="showActivityForm">
+            Add New Activity +
+        </button>
+
+        <div id="activityForm" hidden>
+
+            <h3>New Activity</h3>
+
+            <input
+                type="text"
+                id="activityTitle"
+                placeholder="Activity title"
+            >
+
+            <textarea
+                id="activityBody"
+                placeholder="Describe the activity..."
+                rows="5"
+            ></textarea>
+
+            <label>
+                <input type="checkbox" id="activityPublished">
+                Publish immediately
+            </label>
+
+            <button class="button button-dark" id="saveActivity">
+                Save Activity
+            </button>
+
+        </div>
+
+        <div id="activityList"></div>
+
+        <p id="activityMessage" aria-live="polite"></p>
+
+    </section>
+<!-- BOOKS MANAGEMENT -->
+
+<section class="dashboard-card" id="books">
+
+    <h2>Books & Publications</h2>
+
+    <p>Add and manage books published by the author.</p>
+
+    <button class="button button-dark" id="showBookForm">
+        Add New Book +
+    </button>
+
+    <div id="bookForm" hidden>
+
+        <h3>Book Details</h3>
+
+        <input
+            type="text"
+            id="bookTitle"
+            placeholder="Book title"
+        >
+
+        <textarea
+            id="bookDescription"
+            placeholder="Write a short book description..."
+            rows="4"
+        ></textarea>
+
+        <label for="bookPrice">Book Price (₦)</label>
+
+        <input
+            type="number"
+            id="bookPrice"
+            placeholder="Enter book price"
+            min="0"
+            step="0.01"
+        >
+
+        <label for="bookCover">Book Cover Image</label>
+
+        <input
+            type="file"
+            id="bookCover"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <label for="bookAvailability">Availability</label>
+
+        <select id="bookAvailability">
+            <option value="available">Available</option>
+            <option value="sold_out">Sold Out</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="bookPublished">
+            Publish immediately
+        </label>
+
+        <label>
+            <input type="checkbox" id="bookWhatsApp" checked>
+            Enable WhatsApp ordering
+        </label>
+
+        <label>
+            <input type="checkbox" id="bookPaystack" checked>
+            Enable Paystack payment
+        </label>
+
+        <button class="button button-dark" id="saveBook">
+            Save Book
+        </button>
+
+        <button class="button button-dark" id="cancelBook">
+            Cancel
+        </button>
+
+    </div>
+
+    <div id="bookList"></div>
+
+    <p id="bookMessage" aria-live="polite"></p>
+
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin-dashboard.js"></script>
+
+</body>
+</html>

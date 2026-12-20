@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beyond the Pages — a gentle digital companion to My Safe Space.">
+  <title>Beyond the Pages | A Space to Pause, Reflect & Grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Beyond the Pages home">
+      <span class="brand-mark">b.</span>
+      <span>Beyond <em>the Pages</em></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a><a href="#explore">Explore</a><a href="#prompts">Writing prompts</a>
+      <a href="#letters">Encouragement</a>
+      <a href="#books">Books</a>
+      <a href="#calm">A moment of calm</a>
+      <a href="#about">About</a>
+      <a class="nav-community" href="#community">Community</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">A digital companion to My Safe Space</p>
+        <h1>Your story deserves<br><span>room to breathe.</span></h1>
+        <p class="hero-copy">A gentle place to pause, find a little encouragement, explore your thoughts and take the next page at your own pace.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#explore">Explore the space</a><a class="text-link" href="#about">Get to know us <span>↗</span></a></div>
+      </div>
+      <div class="hero-art">
+        <img src="my-safe-space-banner.jpg" alt="My Safe Space journal banner with the words Journal, Reflect, Grow and three journal editions." loading="eager">
+      </div>
+      <div class="hero-note">Take what you need. Leave the rest.</div>
+    </section>
+
+    <section class="welcome-strip">
+      <span class="strip-star">✳</span><p>You don't have to have it all figured out to begin.</p><span class="strip-star">✳</span>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading"><p class="eyebrow">A little something for you</p><h2>Find your way in.</h2><p>There is no right order. Start wherever feels comfortable today.</p></div>
+      <div class="feature-grid">
+        <a class="feature-card blush" href="#prompts"><span class="card-icon">✎</span><h3>Writing prompts</h3><p>Gentle questions and ideas to help you get your thoughts flowing.</p><span class="card-arrow">Explore prompts ↗</span></a>
+        <a class="feature-card sage" href="#letters"><span class="card-icon">♡</span><h3>Letters & encouragement</h3><p>Words to remind you that you are worthy of patience, care and hope.</p><span class="card-arrow">Read a letter ↗</span></a>
+        <a class="feature-card cream" href="#calm"><span class="card-icon">☼</span><h3>A moment of calm</h3><p>Take a breath and give yourself permission to slow down.</p><span class="card-arrow">Take a pause ↗</span></a>
+        <!-- ACTIVITIES & GROWTH CHALLENGES -->
+<section class="section activities-section" id="activities">
+
+    <div class="section-heading">
+        <p class="eyebrow">A little growth every day</p>
+        <h2>Gentle Activities & Challenges</h2>
+        <p>
+            Small steps can make a meaningful difference.
+            Explore these gentle activities and take your time.
+        </p>
+    </div>
+
+    <div id="publicActivities" class="activities-container">
+
+        <p>Loading activities...</p>
+
+    </div>
+
+</section>
+      </div>
+    </section>
+<!-- ==================================
+     BOOKS & PUBLICATIONS
+=================================== -->
+
+<section class="section books-section" id="books">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">Words worth keeping</p>
+
+        <h2>More Books by the Author.</h2>
+
+        <p>
+            Explore other books created to inspire,
+            encourage and help you grow.
+        </p>
+
+    </div>
+
+    <div id="publicBooks" class="books-container">
+
+        <p class="books-loading">Discovering books for you...</p>
+
+    </div>
+
+</section>
+    <section class="section prompt-section" id="prompts">
+
+  <div class="section-heading">
+    <p class="eyebrow">Put pen to paper</p>
+
+    <h2>When words feel far away…</h2>
+
+    <p>
+      Choose a prompt. There is no perfect answer,
+      and you do not need to share what you write.
+    </p>
+  </div>
+
+  <div class="prompt-box">
+
+    <div class="prompt-number">
+      A SMALL INVITATION <span>✳</span>
+    </div>
+
+    <p id="promptText" class="prompt-text" aria-live="polite">
+      What is one thing you wish someone understood about you right now?
+    </p>
+
+    <button
+      type="button"
+      class="button button-outline"
+      id="newPrompt">
+      Give me another prompt ↻
+    </button>
+
+    <p class="privacy-note">
+      Your journal is yours. Please write in your own journal;
+      this website does not collect or store your personal entries.
+    </p>
+
+  </div>
+
+</section>
+<section class="section letters-section" id="letters">
+
+    <div class="letter-illustration">
+
+        <div class="letter-paper">
+
+            <span>Letter from my world 🌎</span>
+
+            <i>♡</i>
+
+            <h3 id="letterTitle">A little reminder for you</h3>
+
+            <p id="letterBody">
+                You are allowed to grow at your own pace.
+            </p>
+
+            <small>With care, always.</small>
+
+            <button
+                type="button"
+                class="button button-outline"
+                id="newLetter">
+                Give me another letter ↻
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="letter-copy">
+
+        <p class="eyebrow">A note for your heart</p>
+
+        <h2>Some words to keep close.</h2>
+
+        <p>
+            Sometimes, all we need is a few kind words.
+            Take a moment to read, reflect and remember
+            that you matter.
+        </p>
+
+    </div>
+
+</section>
+    
+    
+
+    <section class="calm-section" id="calm">
+      <div class="calm-inner"><p class="eyebrow">Pause here for a moment</p><h2>You can take a breath.</h2><p>Let your shoulders soften. Breathe in slowly, and breathe out gently. There is nothing else you need to do in this moment.</p>
+        <div class="breathing-orb" id="breathingOrb"><span id="breathLabel">Ready?</span></div>
+        <button class="button button-light" id="breathButton">Start a breathing pause</button>
+        <p class="calm-caption">A simple guided breathing exercise — follow the circle at your own pace.</p>
+      </div>
+    </section>
+
+    <section class="section community-section" id="community">
+      <div class="section-heading"><p class="eyebrow">Together, gently</p><h2>A community, if you choose.</h2><p>You can enjoy everything on this website without an account. If you would like to take part, you can join the community space.</p></div>
+      <div class="community-grid">
+        <article><span>01</span><h3>Weekly conversations</h3><p>Reflect on a thoughtful topic and hear different perspectives.</p></article>
+        <article><span>02</span><h3>Gentle growth challenges</h3><p>Try small, encouraging activities at a pace that works for you.</p></article>
+        <article><span>03</span><h3>Encouragement wall</h3><p>Share kind words and help make this a supportive space.</p></article>
+      </div>
+      <div class="community-cta"><div><h3>Would you like to join us?</h3><p>Community participation is optional. Keep your personal journal entries private.</p></div><a class="button button-dark" href="https://chat.whatsapp.com/L2R8Uk3qvQrI8VD9aZuKKF?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Join the WhatsApp community ↗</a></div>
+      <div class="guidelines"><strong>Our community promise:</strong> Be kind. Respect different experiences. Do not share another person's private information. Report harmful or inappropriate content. This space is for encouragement, not professional or emergency support.</div>
+    </section>
+
+    <section class="about-section section" id="about"><div><p class="eyebrow">The heart behind the pages</p><h2>Welcome to Beyond the Pages.</h2></div><div><p>Beyond the Pages is the digital companion to <strong>My Safe Space</strong>. It is a welcoming online space where visitors can find encouragement, explore writing prompts, take a pause and connect with others if they choose.</p><p>This website is here to complement your physical journal, not replace it. Your personal reflections belong to you.</p></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">b.</span><span>Beyond <em>the Pages</em></span></a><p>Take what you need. Leave the rest.</p><div><a href="#about">About</a><a href="#community">Community guidelines</a><a href="mailto:onlylovecantellonly@gmail.com">Email us</a><a href="#home">Back to top ↑</a></div><small>© <span id="year"></span> Beyond the Pages. Made with care.</small></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

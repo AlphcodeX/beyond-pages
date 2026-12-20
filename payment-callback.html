@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Payment Status | Beyond the Pages</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #17131f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .payment-card {
+      width: 100%;
+      max-width: 450px;
+      padding: 40px 25px;
+      text-align: center;
+      background: #292333;
+      border: 1px solid #899b83;
+      border-radius: 18px;
+    }
+
+    h1 {
+      color: #a9bd9f;
+    }
+
+    #message {
+      line-height: 1.7;
+      color: #ddd;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 13px 22px;
+      background: #a9bd9f;
+      color: #17131f;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="payment-card">
+    <h1 id="heading">Checking payment...</h1>
+
+    <p id="message">
+      Please wait while we confirm your payment.
+    </p>
+
+    <a href="index.html" class="button">
+      Return to Website
+    </a>
+  </main>
+
+  <script>
+    const SUPABASE_URL =
+      "https://mxepxclouqlpjdlwmbid.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_3Iom_exbIif-QoPVANqWqg_4B8-02mG";
+
+    const heading = document.getElementById("heading");
+    const message = document.getElementById("message");
+
+    async function verifyPayment() {
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const reference = params.get("reference");
+
+      if (!reference) {
+        heading.textContent = "Payment Reference Missing";
+        message.textContent =
+          "We could not find your payment reference. Please contact us if you have been charged.";
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `${SUPABASE_URL}/functions/v1/verify-book-payment`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_KEY
+            },
+            body: JSON.stringify({ reference })
+          }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          heading.textContent = "Payment Successful!";
+          message.textContent =
+            "Your payment has been verified. Thank you for supporting Beyond the Pages!";
+        } else {
+          heading.textContent = "Payment Not Confirmed";
+          message.textContent =
+            result.message ||
+            result.error ||
+            "We could not confirm your payment. Please contact us if you were charged.";
+        }
+
+      } catch (error) {
+        heading.textContent = "Verification Error";
+        message.textContent =
+          "We couldn't verify your payment right now. Please try again later.";
+      }
+    }
+
+    verifyPayment();
+  </script>
+
+</body>
+</html>
